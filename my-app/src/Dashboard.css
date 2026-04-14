@@ -1,0 +1,464 @@
+/* ─────────────────────────────────────────────────────────────
+   Dashboard.css — Weather Dashboard Styles
+───────────────────────────────────────────────────────────── */
+
+.dashboard-outer {
+  background: #0d2843;
+  min-height: 60vh;
+  padding: 0 0 40px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 5-Day Forecast Strip ─────────────────── */
+.five-day-section {
+  background: linear-gradient(90deg, #0f3460, #0d2843);
+  padding: 24px 28px 28px;
+  border-bottom: 1px solid rgba(91,141,181,0.2);
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #7ea9c4;
+  margin-bottom: 16px;
+}
+
+.five-day-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.day-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(91,141,181,0.18);
+  border-radius: 16px;
+  padding: 16px 10px;
+  text-align: center;
+  transition: transform 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.day-card:hover {
+  transform: translateY(-3px);
+  background: rgba(91,141,181,0.12);
+}
+
+.day-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.day-date {
+  font-size: 11px;
+  color: #5a7d9b;
+  margin-bottom: 10px;
+}
+
+.day-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.day-temp-high {
+  font-size: 18px;
+  font-weight: 700;
+  color: #74b9e8;
+}
+
+.day-temp-low {
+  font-size: 13px;
+  color: #4a7a9b;
+  margin-bottom: 4px;
+}
+
+.day-desc {
+  font-size: 11px;
+  color: #5a7d9b;
+}
+
+/* ── Dashboard Inner ─────────────────────── */
+.dashboard-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Base Card ───────────────────────────── */
+.dash-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(91,141,181,0.18);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: box-shadow 0.2s ease;
+}
+
+.dash-card:hover {
+  box-shadow: 0 6px 28px rgba(0,0,0,0.32);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #7ea9c4;
+  margin-bottom: 18px;
+}
+
+.wide-card {
+  width: 100%;
+}
+
+/* ── 24-Hour Hourly Row ───────────────────── */
+.hourly-row {
+  display: flex;
+  gap: 0;
+  align-items: flex-end;
+  position: relative;
+}
+
+.hourly-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  position: relative;
+}
+
+.h-temp {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* The connecting orange bar */
+.h-bar {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #ffa500, #ff7f00);
+  border-radius: 2px;
+  margin: 4px 0;
+  position: relative;
+}
+
+.now-col .h-bar {
+  background: linear-gradient(to right, transparent 0%, #ffa500 100%);
+}
+
+/* dot on current */
+.h-graph-dot {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  border: 2px solid #ffa500;
+  box-shadow: 0 0 8px rgba(255,165,0,0.6);
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.h-icon {
+  font-size: 22px;
+  margin: 4px 0;
+}
+
+.h-wind {
+  font-size: 11px;
+  color: #7ea9c4;
+}
+
+.h-time {
+  font-size: 12px;
+  color: #9ec9e8;
+  font-weight: 600;
+}
+
+/* ── 3-Col Grid ─────────────────────────── */
+.dash-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+}
+
+/* ── Wind Card ───────────────────────────── */
+.wind-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.wind-dir {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.wind-speed {
+  font-size: 16px;
+  color: #74b9e8;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.wind-gust {
+  font-size: 12px;
+  color: #5a7d9b;
+}
+
+/* Compass */
+.compass {
+  flex-shrink: 0;
+}
+
+.compass-ring {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 2px solid rgba(91,141,181,0.4);
+  background: rgba(8,28,51,0.8);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compass-ring span {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9ec9e8;
+}
+
+.cn { top: 4px; left: 50%; transform: translateX(-50%); }
+.cs { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.ce { right: 5px; top: 50%; transform: translateY(-50%); }
+.cw { left: 5px; top: 50%; transform: translateY(-50%); }
+
+.compass-needle {
+  position: absolute;
+  top: 50%; left: 50%;
+  font-size: 22px;
+  color: #ffd700;
+  transition: transform 0.4s ease;
+}
+
+/* ── Details List ────────────────────────── */
+.details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.det-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(91,141,181,0.1);
+  font-size: 13px;
+  color: #7ea9c4;
+}
+
+.det-row:last-child {
+  border-bottom: none;
+}
+
+.det-row strong {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ── Sun Card ────────────────────────────── */
+.sun-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sun-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sun-emoji {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.sun-label {
+  font-size: 11px;
+  color: #5a7d9b;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.sun-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffd700;
+}
+
+.sun-arc-svg {
+  margin: 6px 0;
+}
+
+/* ── AQI Card ────────────────────────────── */
+.aqi-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.aqi-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.aqi-icon {
+  font-size: 30px;
+  margin-top: 2px;
+}
+
+.aqi-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #5a7d9b;
+  margin-bottom: 6px;
+}
+
+.aqi-value-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.aqi-num {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.aqi-tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aqi-components {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.aqi-components span {
+  font-size: 11px;
+  color: #5a7d9b;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.aqi-bar-outer {
+  flex: 1;
+  min-width: 200px;
+}
+
+.aqi-bar-track {
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.aqi-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.aqi-labels-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── Dashboard footer ────────────────────── */
+.dash-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #3d6080;
+  padding-top: 8px;
+}
+
+.dash-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #5a7d9b;
+  font-size: 16px;
+}
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 768px) {
+  .five-day-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .dash-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .aqi-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .aqi-bar-outer {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .five-day-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hourly-row {
+    overflow-x: auto;
+    gap: 0;
+  }
+
+  .hourly-col {
+    min-width: 60px;
+  }
+}
